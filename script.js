@@ -1,7 +1,22 @@
-const containerEl = document.getElementById("container-card");
-const myCard = document.getElementById("newWorker")
 
 
+ const containerEl = document.getElementById("container-card");
+// const myCard = document.getElementById("newWorker")
+const apiURL="https://boolean-teachers.github.io/mock/api/members/";
+
+axios
+.get(apiURL)
+.then(result=>{
+    
+     console.log(result.data)
+     addCard(result.data)
+}).catch(err =>{
+    console.log("Errore:",err.message)
+}).finally(() =>{
+    console.log("ciclo terminato");
+})
+   
+console.log("ciclo non terminato");
 function addCard (arrey) {
   
 
@@ -9,7 +24,7 @@ for (let i = 0; i < arrey.length; i++) {
   const element = arrey[i];
 
   const card = `<div class="card mb-3 ml-4" style="max-width: 340px;">
-  <div class="row g-0">
+  <div class="row g-1">
     <div class="col-md-4">
       <img src="${element.img}" class="img-fluid rounded-start" alt="...">
     </div>
@@ -25,15 +40,4 @@ for (let i = 0; i < arrey.length; i++) {
 </div>`;
   containerEl.innerHTML += card;
 }}
-addCard(teamMembers);
 
-myCard.addEventListener("click", function () {
-  containerEl.innerHTML = "";
-  teamMembers.push({
-    name: "Giorgio",
-    role: "Student",
-    email: "laeragiorg@gmail.com",
-    img: "img/male1.png"
-  })
-addCard(teamMembers);
-})
